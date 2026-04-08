@@ -28,13 +28,6 @@
       flex-direction: column;
     }
 
-    /* --- Progreso --- */
-    .progress {
-      padding: 16px 20px 12px;
-      text-align: center;
-      flex-shrink: 0;
-    }
-
     .progress-text {
       font-size: 14px;
       color: #6b7280;
@@ -174,14 +167,16 @@
 
     /* --- Navegacion --- */
     .nav {
-      padding: 12px 20px 24px;
+      padding: 12px 20px 0;
       display: flex;
+      justify-content: center;
       gap: 12px;
       flex-shrink: 0;
     }
 
     .nav button {
-      flex: 1;
+      width: fit-content;
+      padding: 0 32px;
       height: 56px;
       border: none;
       border-radius: 12px;
@@ -207,8 +202,11 @@
       color: #fff;
     }
 
-    .btn-next:only-child {
-      flex: 1;
+    /* Progreso debajo de los botones */
+    .progress {
+      padding: 12px 20px 24px;
+      text-align: center;
+      flex-shrink: 0;
     }
 
     .hidden {
@@ -217,7 +215,7 @@
 
     /* --- Safe area para iPhones con notch --- */
     @supports (padding-bottom: env(safe-area-inset-bottom)) {
-      .nav {
+      .progress {
         padding-bottom: calc(24px + env(safe-area-inset-bottom));
       }
     }
@@ -226,12 +224,6 @@
 
 <body>
   <div class="app">
-    <!-- Progreso -->
-    <div class="progress">
-      <div class="progress-text" id="progressText">Paso 1 de 8</div>
-      <div class="dots" id="dots"></div>
-    </div>
-
     <!-- Pasos -->
     <div class="steps-viewport" id="viewport">
       <div class="steps-track" id="track">
@@ -340,6 +332,12 @@
     <div class="nav" id="nav">
       <button class="btn-prev hidden" id="btnPrev">Anterior</button>
       <button class="btn-next" id="btnNext">Siguiente</button>
+    </div>
+
+    <!-- Progreso -->
+    <div class="progress">
+      <div class="progress-text" id="progressText">Paso 1 de 8</div>
+      <div class="dots" id="dots"></div>
     </div>
   </div>
 
